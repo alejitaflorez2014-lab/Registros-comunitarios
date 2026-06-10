@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- La linea anterior indica que este documento usa HTML5, la version moderna de HTML. -->
+<html lang="es">
+<!-- La etiqueta html envuelve todo el contenido de la pagina. lang="es" indica que el idioma principal es espanol. -->
+<head>
+    <!-- head contiene informacion tecnica que el navegador necesita, pero que no se muestra directamente en la pagina. -->
+    <meta charset="UTF-8">
+    <!-- charset="UTF-8" permite usar correctamente caracteres como tildes, enes y signos especiales. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport hace que la pagina se adapte mejor a celulares, tabletas y computadores. -->
+    <title>Sistema de Inscripcion a Talleres</title>
+    <!-- title define el texto que aparece en la pestana del navegador. -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- link conecta este HTML con el archivo estilos.css, que contiene el diseno visual. -->
+</head>
+<body>
+    <div class="fondo-ambiental"></div>
+    <div class="fondo-ambiental fondo-ambiental-secundario"></div>
+
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Sistema de inscripcion</span>
+                <h1>Registros comunitarios con validacion y guardado local</h1>
+                <p class="descripcion hero-description">
+                    Captura participantes, valida los datos antes de enviar y guarda cada inscripcion en SQLite con una interfaz mas limpia y profesional.
+                </p>
+                <div class="hero-actions">
+                    <div class="pill">Frontend validado</div>
+                    <div class="pill">Backend en Node.js</div>
+                    <div class="pill">Base de datos SQLite</div>
+                </div>
+            </div>
+
+            <aside class="status-card">
+                <div class="status-label">Estado del servidor</div>
+                <div id="estadoServidor" class="status-value estado-pendiente">Verificando...</div>
+                <p class="status-note">
+                    La pagina necesita que <strong>Node.js</strong> este corriendo para guardar registros.
+                </p>
+                <div class="status-step">
+                    <strong>Ruta esperada:</strong>
+                    <code>http://localhost:3000</code>
+                </div>
+            </aside>
+        </section>
+
+        <section class="layout-grid">
+            <section class="tarjeta formulario-tarjeta panel">
+                <div class="panel-header">
+                    <span class="panel-kicker">Formulario</span>
+                    <h2>Inscripcion a talleres comunitarios</h2>
+                </div>
+
+                <div id="mensajeGeneral" class="mensaje oculto"></div>
+
+                <form id="formularioInscripcion" novalidate>
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Ej: Maria Gomez" minlength="3" maxlength="80" required>
+                    <small id="errorNombre" class="error"></small>
+
+                    <label for="correo">Correo electronico</label>
+                    <input type="email" id="correo" placeholder="Ej: maria@gmail.com" maxlength="120" required>
+                    <small id="errorCorreo" class="error"></small>
+
+                    <div class="campo-doble">
+                        <div>
+                            <label for="edad">Edad</label>
+                            <input type="number" id="edad" placeholder="Ej: 16" min="12" max="120" step="1" required>
+                            <small id="errorEdad" class="error"></small>
+                        </div>
+
+                        <div>
+                            <label for="telefono">Numero de contacto</label>
+                            <input type="text" id="telefono" placeholder="Ej: 3001234567" maxlength="10" minlength="10" inputmode="numeric" required>
+                            <small id="errorTelefono" class="error"></small>
+                        </div>
+                    </div>
+
+                    <label for="taller">Taller de interes</label>
+                    <select id="taller" required>
+                        <option value="">Selecciona una opcion</option>
+                        <option value="Agricultura sostenible">Agricultura sostenible</option>
+                        <option value="Tecnologia basica">Tecnologia basica</option>
+                        <option value="Emprendimiento rural">Emprendimiento rural</option>
+                        <option value="Programacion web inicial">Programacion web inicial</option>
+                    </select>
+                    <small id="errorTaller" class="error"></small>
+
+                    <label for="observacion">Observacion</label>
+                    <textarea id="observacion" placeholder="Escribe una observacion opcional" maxlength="300"></textarea>
+
+                    <button type="submit">Guardar inscripcion</button>
+                </form>
+            </section>
+
+            <section class="tarjeta lista-tarjeta panel">
+                <div class="panel-header">
+                    <span class="panel-kicker">Listado</span>
+                    <h2>Inscripciones registradas</h2>
+                </div>
+
+                <div id="listaInscripciones" class="lista-inscripciones"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
